@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herramienta educativa para relacionar síntomas con posibles afecciones.">
+  <title>Diagnóstico orientativo de síntomas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">HERRAMIENTA INFORMATIVA DE SALUD</span>
+      <h1>¿Qué síntomas presentas?</h1>
+      <p>Selecciona los síntomas que experimentas y consulta qué afecciones podrían relacionarse con ellos.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notice" aria-label="Aviso importante">
+      <strong>Importante:</strong> esta página no realiza diagnósticos médicos. Solo muestra coincidencias orientativas.
+      Un mismo síntoma puede tener distintas causas. No sustituye una evaluación profesional.
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="step">PASO 1</span>
+          <h2>Selecciona tus síntomas</h2>
+          <p>Marca todos los síntomas que presentes actualmente.</p>
+        </div>
+        <button type="button" class="button button-light" id="clearBtn">Limpiar selección</button>
+      </div>
+
+      <form id="symptomForm">
+        <div class="symptom-grid">
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="ojos">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">👁️</span>
+            <span class="symptom-name">Dolor de ojos</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="nariz">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">👃</span>
+            <span class="symptom-name">Dolor de nariz</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="dental">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">🦷</span>
+            <span class="symptom-name">Dolor dental</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="cuello">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">🧍</span>
+            <span class="symptom-name">Dolor de cuello</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="espalda">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">🦴</span>
+            <span class="symptom-name">Dolor de espalda</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="cabeza">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">🧠</span>
+            <span class="symptom-name">Dolor de cabeza</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="pecho">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">❤️</span>
+            <span class="symptom-name">Dolor de corazón / pecho</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="estomago">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">🫃</span>
+            <span class="symptom-name">Dolor de estómago</span>
+          </label>
+          <label class="symptom-card">
+            <input type="checkbox" name="symptoms" value="articulaciones">
+            <span class="checkmark"></span>
+            <span class="symptom-icon" aria-hidden="true">🦵</span>
+            <span class="symptom-name">Dolor de articulaciones</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <span id="selectedCount" class="selected-count">0 síntomas seleccionados</span>
+          <button type="submit" class="button button-primary">Obtener evaluación orientativa</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="panel results-panel" aria-live="polite" hidden>
+      <span class="step">PASO 2</span>
+      <h2>Resultado orientativo</h2>
+      <p id="resultIntro"></p>
+      <div id="urgentAlert" class="urgent-alert" hidden></div>
+      <div id="resultList" class="result-list"></div>
+      <p class="small-note">El porcentaje representa únicamente la proporción de síntomas seleccionados que coincide con la lista orientativa de cada afección. No es una probabilidad clínica ni confirma una enfermedad.</p>
+    </section>
+
+    <section class="panel info-panel">
+      <h2>¿Cómo funciona?</h2>
+      <ol>
+        <li>Selecciona uno o varios de los nueve síntomas.</li>
+        <li>El sistema compara tu selección con una base de 35 afecciones.</li>
+        <li>Se muestran las afecciones con mayor coincidencia y los síntomas relacionados.</li>
+        <li>Consulta a un profesional de salud para obtener una evaluación real.</li>
+      </ol>
+    </section>
+
+    <section class="medical-warning">
+      <h2>Señales de alarma</h2>
+      <p>Busca atención de emergencia si presentas dolor u opresión en el pecho, especialmente con falta de aire, sudor frío, desmayo o dolor que se extiende al brazo, mandíbula o espalda; dolor ocular intenso con visión borrosa o pérdida de visión; dolor de cabeza súbito y extremadamente intenso; debilidad de un lado del cuerpo; dificultad para respirar; o dolor abdominal intenso con desmayo o sangrado. No esperes a utilizar esta página.</p>
+      <p>Si estás en Perú, puedes acudir al servicio de emergencia más cercano. Ante una emergencia médica, solicita ayuda inmediata.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto educativo · Evaluación orientativa de síntomas · No reemplaza el diagnóstico ni el tratamiento médico.</p>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
